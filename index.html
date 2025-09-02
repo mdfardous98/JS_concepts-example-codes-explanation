@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mastery - বাংলা ও English</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --light: #f3f4f6;
+            --dark: #1f2937;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .language-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-btn.active {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-right: 20px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+        }
+        
+        .topic-list {
+            list-style: none;
+        }
+        
+        .topic-list li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        
+        .topic-list li:hover {
+            background: #eef2ff;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .topic-list li.active {
+            background: #eef2ff;
+            border-left: 4px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .example-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 15px;
+        }
+        
+        .explanation {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .output {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .try-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+        
+        .try-button:hover {
+            background: #1e40af;
+        }
+        
+        .question-box {
+            background: #fffbeb;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 25px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .solution-box {
+            background: #ecfdf5;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 25px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: var(--light);
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                margin-right: 0;
+                margin-bottom: 20px;
+                position: relative;
+                top: 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .keyword {
+            color: #ff79c6;
+        }
+        
+        .function {
+            color: #50fa7b;
+        }
+        
+        .variable {
+            color: #f1fa8c;
+        }
+        
+        .string {
+            color: #f1fa8c;
+        }
+        
+        .number {
+            color: #bd93f9;
+        }
+        
+        .comment {
+            color: #6272a4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Mastery Guide</h1>
+            <p class="subtitle">বাংলা ও English - From Basics to Advanced Concepts</p>
+            
+            <div class="language-toggle">
+                <button class="toggle-btn active" id="english-btn">English</button>
+                <button class="toggle-btn" id="bangla-btn">বাংলা</button>
+            </div>
+        </header>
+        
+        <div class="content">
+            <div class="sidebar">
+                <h2 id="contents-title">Topics</h2>
+                <ul class="topic-list" id="topics">
+                    <li class="active" data-target="variables">Variables & Data Types</li>
+                    <li data-target="functions">Functions</li>
+                    <li data-target="conditionals">Conditional Statements</li>
+                    <li data-target="loops">Loops</li>
+                    <li data-target="arrays">Arrays</li>
+                    <li data-target="objects">Objects</li>
+                    <li data-target="dom">DOM Manipulation</li>
+                    <li data-target="events">Event Handling</li>
+                    <li data-target="es6">ES6+ Features</li>
+                    <li data-target="async">Async JavaScript</li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <!-- Variables & Data Types -->
+                <div class="example-card" id="variables">
+                    <h2>Variables and Data Types</h2>
+                    <div class="explanation">
+                        <p>Variables are containers for storing data values. In JavaScript, we use <code>var</code>, <code>let</code>, and <code>const</code> to declare variables.</p>
+                        <p>JavaScript has dynamic types: the same variable can hold different data types. The basic data types are: string, number, boolean, null, undefined, and object.</p>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="comment">// Variable declaration</span>
+<span class="keyword">let</span> <span class="variable">message</span> = <span class="string">"Hello, World!"</span>;
+<span class="keyword">const</span> <span class="variable">pi</span> = <span class="number">3.1416</span>;
+<span class="keyword">var</span> <span class="variable">count</span> = <span class="number">10</span>;
+
+<span class="comment">// Different data types</span>
+<span class="keyword">let</span> <span class="variable">name</span> = <span class="string">"John"</span>;          <span class="comment">// String</span>
+<span class="keyword">let</span> <span class="variable">age</span> = <span class="number">25</span>;               <span class="comment">// Number</span>
+<span class="keyword">let</span> <span class="variable">isStudent</span> = <span class="keyword">true</span>;       <span class="comment">// Boolean</span>
+<span class="keyword">let</span> <span class="variable">score</span> = <span class="keyword">null</span>;           <span class="comment">// Null</span>
+<span class="keyword">let</span> <span class="variable">x</span>;                      <span class="comment">// Undefined</span>
+<span class="keyword">let</span> <span class="variable">person</span> = {              <span class="comment">// Object</span>
+    <span class="variable">firstName</span>: <span class="string">"John"</span>,
+    <span class="variable">lastName</span>: <span class="string">"Doe"</span>
+};
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="variable">message</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="variable">pi</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="keyword">typeof</span> <span class="variable">name</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="keyword">typeof</span> <span class="variable">age</span>);</code></pre>
+                    </div>
+                    <button class="try-button" onclick="runExample('variables')">Run Example</button>
+                    <div class="output" id="output-variables"></div>
+                    
+                    <div class="question-box">
+                        <h3>Question</h3>
+                        <p>Create a variable called 'city' with the value 'Dhaka', a constant variable 'country' with value 'Bangladesh', and a variable 'population' with value 21000000. Then display their types.</p>
+                    </div>
+                    
+                    <div class="solution-box">
+                        <h3>Solution</h3>
+                        <div class="code-block">
+                            <pre><code><span class="keyword">let</span> <span class="variable">city</span> = <span class="string">'Dhaka'</span>;
+<span class="keyword">const</span> <span class="variable">country</span> = <span class="string">'Bangladesh'</span>;
+<span class="keyword">let</span> <span class="variable">population</span> = <span class="number">21000000</span>;
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">'Type of city:'</span>, <span class="keyword">typeof</span> <span class="variable">city</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">'Type of country:'</span>, <span class="keyword">typeof</span> <span class="variable">country</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">'Type of population:'</span>, <span class="keyword">typeof</span> <span class="variable">population</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Functions -->
+                <div class="example-card" id="functions">
+                    <h2>Functions</h2>
+                    <div class="explanation">
+                        <p>A function is a block of code designed to perform a particular task. It is executed when something calls it.</p>
+                        <p>Functions can take parameters and return values. In JavaScript, functions are first-class objects.</p>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="comment">// Function declaration</span>
+<span class="keyword">function</span> <span class="function">greet</span>(<span class="variable">name</span>) {
+    <span class="keyword">return</span> <span class="string">"Hello, "</span> + <span class="variable">name</span> + <span class="string">"!"</span>;
+}
+
+<span class="comment">// Function expression</span>
+<span class="keyword">const</span> <span class="variable">multiply</span> = <span class="keyword">function</span>(<span class="variable">a</span>, <span class="variable">b</span>) {
+    <span class="keyword">return</span> <span class="variable">a</span> * <span class="variable">b</span>;
+};
+
+<span class="comment">// Arrow function (ES6)</span>
+<span class="keyword">const</span> <span class="variable">divide</span> = (<span class="variable">a</span>, <span class="variable">b</span>) => <span class="variable">a</span> / <span class="variable">b</span>;
+
+<span class="comment">// Calling functions</span>
+<span class="keyword">let</span> <span class="variable">greeting</span> = <span class="function">greet</span>(<span class="string">"Alice"</span>);
+<span class="keyword">let</span> <span class="variable">product</span> = <span class="function">multiply</span>(<span class="number">5</span>, <span class="number">7</span>);
+<span class="keyword">let</span> <span class="variable">quotient</span> = <span class="function">divide</span>(<span class="number">10</span>, <span class="number">2</span>);
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="variable">greeting</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">"5 * 7 = "</span> + <span class="variable">product</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">"10 / 2 = "</span> + <span class="variable">quotient</span>);</code></pre>
+                    </div>
+                    <button class="try-button" onclick="runExample('functions')">Run Example</button>
+                    <div class="output" id="output-functions"></div>
+                    
+                    <div class="question-box">
+                        <h3>Question</h3>
+                        <p>Create a function called 'calculateArea' that takes two parameters (length and width) and returns the area of a rectangle. Then create an arrow function called 'calculateVolume' that takes three parameters (length, width, height) and returns the volume.</p>
+                    </div>
+                    
+                    <div class="solution-box">
+                        <h3>Solution</h3>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// Function declaration</span>
+<span class="keyword">function</span> <span class="function">calculateArea</span>(<span class="variable">length</span>, <span class="variable">width</span>) {
+    <span class="keyword">return</span> <span class="variable">length</span> * <span class="variable">width</span>;
+}
+
+<span class="comment">// Arrow function</span>
+<span class="keyword">const</span> <span class="variable">calculateVolume</span> = (<span class="variable">length</span>, <span class="variable">width</span>, <span class="variable">height</span>) => <span class="variable">length</span> * <span class="variable">width</span> * <span class="variable">height</span>;
+
+<span class="comment">// Using the functions</span>
+<span class="keyword">let</span> <span class="variable">area</span> = <span class="function">calculateArea</span>(<span class="number">10</span>, <span class="number">5</span>);
+<span class="keyword">let</span> <span class="variable">volume</span> = <span class="function">calculateVolume</span>(<span class="number">10</span>, <span class="number">5</span>, <span class="number">2</span>);
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">'Area:'</span>, <span class="variable">area</span>);
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">'Volume:'</span>, <span class="variable">volume</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conditional Statements -->
+                <div class="example-card" id="conditionals">
+                    <h2>Conditional Statements</h2>
+                    <div class="explanation">
+                        <p>Conditional statements are used to perform different actions based on different conditions.</p>
+                        <p>JavaScript has the following conditional statements: <code>if</code>, <code>else</code>, <code>else if</code>, and <code>switch</code>.</p>
+                    </div>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">let</span> <span class="variable">score</span> = <span class="number">85</span>;
+<span class="keyword">let</span> <span class="variable">grade</span>;
+
+<span class="comment">// if-else if-else statement</span>
+<span class="keyword">if</span> (<span class="variable">score</span> >= <span class="number">90</span>) {
+    <span class="variable">grade</span> = <span class="string">"A"</span>;
+} <span class="keyword">else if</span> (<span class="variable">score</span> >= <span class="number">80</span>) {
+    <span class="variable">grade</span> = <span class="string">"B"</span>;
+} <span class="keyword">else if</span> (<span class="variable">score</span> >= <span class="number">70</span>) {
+    <span class="variable">grade</span> = <span class="string">"C"</span>;
+} <span class="keyword">else if</span> (<span class="variable">score</span> >= <span class="number">60</span>) {
+    <span class="variable">grade</span> = <span class="string">"D"</span>;
+} <span class="keyword">else</span> {
+    <span class="variable">grade</span> = <span class="string">"F"</span>;
+}
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Score: "</span> + <span class="variable">score</span> + <span class="string">", Grade: "</span> + <span class="variable">grade</span>);
+
+<span class="comment">// Switch statement</span>
+<span class="keyword">let</span> <span class="variable">day</span> = <span class="keyword">new</span> <span class="function">Date</span>().<span class="function">getDay</span>();
+<span class="keyword">let</span> <span class="variable">dayName</span>;
+
+<span class="keyword">switch</span> (<span class="variable">day</span>) {
+    <span class="keyword">case</span> <span class="number">0</span>:
+        <span class="variable">dayName</span> = <span class="string">"Sunday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">1</span>:
+        <span class="variable">dayName</span> = <span class="string">"Monday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">2</span>:
+        <span class="variable">dayName</span> = <span class="string">"Tuesday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">3</span>:
+        <span class="variable">dayName</span> = <span class="string">"Wednesday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">4</span>:
+        <span class="variable">dayName</span> = <span class="string">"Thursday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">5</span>:
+        <span class="variable">dayName</span> = <span class="string">"Friday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">case</span> <span class="number">6</span>:
+        <span class="variable">dayName</span> = <span class="string">"Saturday"</span>;
+        <span class="keyword">break</span>;
+    <span class="keyword">default</span>:
+        <span class="variable">dayName</span> = <span class="string">"Unknown"</span>;
+}
+
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Today is "</span> + <span class="variable">dayName</span>);</code></pre>
+                    </div>
+                    <button class="try-button" onclick="runExample('conditionals')">Run Example</button>
+                    <div class="output" id="output-conditionals"></div>
+                    
+                    <div class="question-box">
+                        <h3>Question</h3>
+                        <p>Write a program that checks if a number is positive, negative, or zero using if-else statements. Then write the same using a ternary operator for the positive/zero check.</p>
+                    </div>
+                    
+                    <div class="solution-box">
+                        <h3>Solution</h3>
+                        <div class="code-block">
+                            <pre><code><span class="keyword">let</span> <span class="variable">number</span> = <span class="number">7</span>;
+
+<span class="comment">// Using if-else</span>
+<span class="keyword">if</span> (<span class="variable">number</span> > <span class="number">0</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Positive"</span>);
+} <span class="keyword">else if</span> (<span class="variable">number</span> < <span class="number">0</span>) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Negative"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Zero"</span>);
+}
+
+<span class="comment">// Using ternary operator</span>
+<span class="keyword">let</span> <span class="variable">result</span> = (<span class="variable">number</span> >= <span class="number">0</span>) ? (<span class="variable">number</span> === <span class="number">0</span> ? <span class="string">"Zero"</span> : <span class="string">"Positive"</span>) : <span class="string">"Negative"</span>;
+<span class="function">console</span>.<span class="function">log</span>(<span class="variable">result</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More content would go here for other topics -->
+                
+            </div>
+        </div>
+        
+        <footer>
+            <p>Practice makes perfect! Keep learning JavaScript with examples in both English and Bangla.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Language toggle functionality
+        const englishBtn = document.getElementById('english-btn');
+        const banglaBtn = document.getElementById('bangla-btn');
+        
+        // Content elements to update
+        const contentElements = {
+            'contents-title': {
+                'en': 'Topics',
+                'bn': 'বিষয়সমূহ'
+            },
+            'variables': {
+                'title': {
+                    'en': 'Variables and Data Types',
+                    'bn': 'ভেরিয়েবল এবং ডেটা টাইপ'
+                },
+                'explanation': {
+                    'en': '<p>Variables are containers for storing data values. In JavaScript, we use <code>var</code>, <code>let</code>, and <code>const</code> to declare variables.</p><p>JavaScript has dynamic types: the same variable can hold different data types. The basic data types are: string, number, boolean, null, undefined, and object.</p>',
+                    'bn': '<p>ভেরিয়েবল হল ডেটা মান সংরক্ষণের পাত্র। JavaScript এ, আমরা ভেরিয়েবল ঘোষণা করতে <code>var</code>, <code>let</code>, এবং <code>const</span> ব্যবহার করি।</p><p>JavaScript-এর ডায়নামিক টাইপ রয়েছে: একই ভেরিয়েবল বিভিন্ন ডেটা টাইপ ধারণ করতে পারে। মৌলিক ডেটা টাইপগুলি হল: স্ট্রিং, সংখ্যা, বুলিয়ান, নাল, অনির্ধারিত এবং অবজেক্ট।</p>'
+                }
+            },
+            'functions': {
+                'title': {
+                    'en': 'Functions',
+                    'bn': 'ফাংশন'
+                },
+                'explanation': {
+                    'en': '<p>A function is a block of code designed to perform a particular task. It is executed when something calls it.</p><p>Functions can take parameters and return values. In JavaScript, functions are first-class objects.</p>',
+                    'bn': '<p>একটি ফাংশন হল একটি কোড ব্লক যা একটি নির্দিষ্ট কাজ 수행 করার জন্য ডিজাইন করা হয়েছে। এটি কার্যকর করা হয় যখন কিছু এটিকে কল করে।</p><p>ফাংশনগুলি প্যারামিটার নিতে এবং মান ফেরত দিতে পারে। JavaScript-এ, ফাংশনগুলি প্রথম-শ্রেণীর অবজেক্ট।</p>'
+                }
+            },
+            'conditionals': {
+                'title': {
+                    'en': 'Conditional Statements',
+                    'bn': 'কন্ডিশনাল স্টেটমেন্ট'
+                },
+                'explanation': {
+                    'en': '<p>Conditional statements are used to perform different actions based on different conditions.</p><p>JavaScript has the following conditional statements: <code>if</code>, <code>else</code>, <code>else if</code>, and <code>switch</code>.</p>',
+                    'bn': '<p>কন্ডিশনাল স্টেটমেন্টগুলি বিভিন্ন শর্তের ভিত্তিতে বিভিন্ন ক্রিয়া 수행 করতে ব্যবহৃত হয়।</p><p>JavaScript-এ নিম্নলিখিত কন্ডিশনাল স্টেটমেন্ট রয়েছে: <code>if</code>, <code>else</code>, <code>else if</code>, এবং <code>switch</code>।</p>'
+                }
+            }
+        };
+        
+        // Set language function
+        function setLanguage(lang) {
+            // Update button states
+            if (lang === 'en') {
+                englishBtn.classList.add('active');
+                banglaBtn.classList.remove('active');
+            } else {
+                englishBtn.classList.remove('active');
+                banglaBtn.classList.add('active');
+            }
+            
+            // Update content
+            for (const [elementId, translations] of Object.entries(contentElements)) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    const titleElement = element.querySelector('h2');
+                    if (titleElement) titleElement.textContent = translations.title[lang];
+                    
+                    const explanationElement = element.querySelector('.explanation');
+                    if (explanationElement) explanationElement.innerHTML = translations.explanation[lang];
+                }
+            }
+        }
+        
+        // Event listeners for language buttons
+        englishBtn.addEventListener('click', () => setLanguage('en'));
+        banglaBtn.addEventListener('click', () => setLanguage('bn'));
+        
+        // Topic navigation
+        const topicItems = document.querySelectorAll('.topic-list li');
+        topicItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                topicItems.forEach(i => i.classList.remove('active'));
+                
+                // Add active class to clicked item
+                item.classList.add('active');
+                
+                // Scroll to the target section
+                const targetId = item.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Example execution functions
+        function runExample(exampleId) {
+            const outputElement = document.getElementById(`output-${exampleId}`);
+            outputElement.innerHTML = '<p>Running example...</p>';
+            
+            // Simulate execution with different outputs for each example
+            setTimeout(() => {
+                switch(exampleId) {
+                    case 'variables':
+                        outputElement.innerHTML = `
+                            <p>Hello, World!</p>
+                            <p>3.1416</p>
+                            <p>string</p>
+                            <p>number</p>
+                        `;
+                        break;
+                    case 'functions':
+                        outputElement.innerHTML = `
+                            <p>Hello, Alice!</p>
+                            <p>5 * 7 = 35</p>
+                            <p>10 / 2 = 5</p>
+                        `;
+                        break;
+                    case 'conditionals':
+                        const today = new Date();
+                        const dayName = today.toLocaleDateString('en-US', { weekday: 'long' });
+                        outputElement.innerHTML = `
+                            <p>Score: 85, Grade: B</p>
+                            <p>Today is ${dayName}</p>
+                        `;
+                        break;
+                    default:
+                        outputElement.innerHTML = `<p>Example output for ${exampleId}</p>`;
+                }
+            }, 800);
+        }
+        
+        // Initialize with English
+        setLanguage('en');
+    </script>
+</body>
+</html>
